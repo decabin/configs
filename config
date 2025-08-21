@@ -1,0 +1,32 @@
+general{
+	colors = true
+	interval = 5
+	color_good = "#c0eb34"
+ 	color_degraded = "#eb9834"
+	color_bad = "#e82c2c"
+}
+
+order += "memory"
+order += "cpu_temperature 0"
+order += "cpu_usage"
+order += "time"
+
+memory {
+	format = "Mem(✶): %used "
+}
+
+cpu_temperature 0 {
+	format = " Temp(⚠): %degrees °C "
+	max_threshold = 60
+}
+
+cpu_usage {
+	format = " Cpu(⚡): %usage "
+	degraded_threshold = 40
+	max_threshold = 85
+}
+
+time{
+	format= " Date(⌘): %Y-%m-%d  Time(⍝): %I:%M %p "
+}
+
